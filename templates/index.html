@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Crowd Density Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Smart Crowd Density Monitoring</h1>
+        <p>Real-time crowd tracking, alerting, and safety monitoring.</p>
+    </header>
+    <main>
+        <section class="camera-section">
+            <h2>Live Camera Feed</h2>
+            <img id="live-camera" src="/video_feed" alt="Live Camera Feed" />
+        </section>
+
+        <section class="dashboard-cards">
+            <div class="card">
+                <h2>Current Persons</h2>
+                <p id="person-count">--</p>
+            </div>
+            <div class="card">
+                <h2>Max Capacity</h2>
+                <p id="max-capacity">--</p>
+            </div>
+            <div class="card">
+                <h2>System Status</h2>
+                <p id="system-status">--</p>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h2>Recent Crowd Trends</h2>
+            <canvas id="trendChart" height="120"></canvas>
+        </section>
+
+        <section class="history-section">
+            <div class="history-panel">
+                <h2>Recent Records</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Persons</th>
+                            <th>Density</th>
+                            <th>Alert</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table"></tbody>
+                </table>
+            </div>
+            <div class="alerts-panel">
+                <h2>Alert History</h2>
+                <div id="alert-list"></div>
+            </div>
+        </section>
+
+        <!-- Alarm Modal -->
+        <div id="alarm-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>🚨 ALERT! 🚨</h2>
+                <p>Crowd threshold exceeded! Immediate action required.</p>
+                <button onclick="closeAlarm()">Acknowledge</button>
+            </div>
+        </div>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

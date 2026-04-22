@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #020617;
+    /* Very deep slate */
+    color: #e2e8f0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Liquid animated organic background blobs */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+body::before {
+    top: -10%;
+    left: -10%;
+    width: 60vw;
+    height: 60vh;
+    background: rgba(79, 70, 229, 0.3);
+    /* Indigo */
+}
+
+body::after {
+    bottom: -10%;
+    right: -10%;
+    width: 70vw;
+    height: 70vh;
+    background: rgba(14, 165, 233, 0.25);
+    /* Cyan */
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(15%, 15%) scale(1.2);
+    }
+}
+
+header {
+    background: rgba(2, 6, 23, 0.4);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #e0f2fe, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    font-size: 1.05rem;
+    color: #94a3b8;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+main {
+    max-width: 1280px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Liquid Glass Professional Panel Definition */
+.camera-section,
+.card,
+.chart-section,
+.history-panel,
+.alerts-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    padding: 2rem;
+}
+
+.camera-section {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2.5rem;
+}
+
+h2 {
+    margin-top: 0;
+    color: #cbd5e1;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+.camera-section img {
+    border-radius: 0.75rem;
+    width: 100%;
+    max-width: 760px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-top: 1rem;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.card p {
+    margin: 1rem 0 0;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+    line-height: 1;
+}
+
+.chart-section {
+    margin-bottom: 2rem;
+}
+
+.history-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+}
+
+td {
+    color: #f1f5f9;
+    font-weight: 300;
+    font-size: 0.95rem;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#alert-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.alert-card {
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #3b82f6;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.alert-card:hover {
+    transform: translateX(4px);
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.alert-card.critical {
+    border-left-color: #ef4444;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.alert-card strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+}
+
+.alert-card div {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+    .history-section {
+        grid-template-columns: 1fr;
+    }
+}
